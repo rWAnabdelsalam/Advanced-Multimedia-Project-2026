@@ -1,0 +1,7 @@
+# Cloudflare Pages settings for the Lab Fahmi website.
+#   Build:  npm run build      Deploy:  npx wrangler pages deploy
+# Secrets (set once, never written in files):  npx wrangler pages secret put DATABASE_URL / GEMINI_API_KEYS
+name = "labfahmi"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]

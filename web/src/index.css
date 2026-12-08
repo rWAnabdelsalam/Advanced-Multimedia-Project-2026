@@ -1,0 +1,26 @@
+/* Tailwind's three layers: reset, component classes, utility classes. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-background text-ink font-sans antialiased;
+}
+
+/* Arabic text needs a little more line height to stay readable. */
+[dir="rtl"] {
+  @apply font-arabic leading-relaxed;
+}
+
+/* Scrollable tab row on phones without a visible scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Visible keyboard focus for accessibility. */
+:focus-visible {
+  @apply outline-none ring-2 ring-primary ring-offset-2;
+}
