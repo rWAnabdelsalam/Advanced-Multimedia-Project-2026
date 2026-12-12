@@ -2,7 +2,7 @@
 /recheck (after the user confirms a value), so both always go through the same rules."""
 from explain import doctor_questions, explain, summary
 from loaders import PANELS
-from narration import narration
+from narration import is_critical, narration
 from quick import quick_questions
 from rules import apply_rules
 
@@ -30,6 +30,7 @@ def finish(known, unknown, sex, panel_ids):
         if r.get("confirmed"):
             r["check_value"] = False
         r["uncertain"] = not r.get("confirmed") and (r["check_value"] or r.get("conf", 100) < MIN_CONF)
+        r["critical"] = is_critical(r)  # past a danger limit: the site shows "contact your doctor today"
     explain(known, unknown)
     for p in {r["panel"] for r in known} - set(panel_ids):
         panel_ids.append(p)

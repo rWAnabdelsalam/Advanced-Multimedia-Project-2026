@@ -5,7 +5,7 @@ import { PANELS } from "./loaders.js";
 import { applyRules } from "./rules.js";
 import { explain, summary, doctorQuestions } from "./explain.js";
 import { quickQuestions } from "./quick.js";
-import { narration } from "./narration.js";
+import { isCritical, narration } from "./narration.js";
 
 const MIN_CONF = 70; // Tesseract confidence (0-100) below which a number must be confirmed by the user
 
@@ -27,6 +27,7 @@ export function finish(known, unknown, sex, panelIds) {
   for (const r of known) {
     if (r.confirmed) r.check_value = false;
     r.uncertain = !r.confirmed && (r.check_value || (r.conf ?? 100) < MIN_CONF);
+    r.critical = isCritical(r); // past a danger limit: the site shows "contact your doctor today"
   }
   explain(known, unknown);
   for (const p of new Set(known.map((r) => r.panel))) if (!panelIds.includes(p)) panelIds.push(p);

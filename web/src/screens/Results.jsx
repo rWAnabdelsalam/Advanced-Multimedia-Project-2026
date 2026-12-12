@@ -1,6 +1,6 @@
 // Screen 3: summary, one tab per panel, unknown tests, doctor questions, disclaimer. English or Arabic.
 import { useState } from "react";
-import { ArrowLeft, Download, FileText, GitCompare, HelpCircle, MessageCircleQuestion } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Download, FileText, GitCompare, HelpCircle, MessageCircleQuestion } from "lucide-react";
 import { exportPdf } from "../exportPdf.js";
 import { recheck } from "../api.js";
 import { useLang } from "../i18n.js";
@@ -37,6 +37,7 @@ export default function Results({ result, onUpdate, onBack, onNew, onSignIn }) {
     onUpdate({ ...result, ...(await recheck({ ...result, panels })) });
   }
 
+  const urgent = markers.filter((m) => m.critical); // past a danger limit (narration_ar.json -> critical_limits)
   const total = markers.length;
   const groups = result.panels.length;
   const tone = result.attention_count > 0 ? "text-abnormal" : "text-normal";
@@ -44,6 +45,25 @@ export default function Results({ result, onUpdate, onBack, onNew, onSignIn }) {
 
   return (
     <section className="space-y-6">
+      {urgent.length > 0 && (
+        <div role="alert" className="rounded-2xl border-2 border-abnormal bg-abnormal/10 p-5">
+          <h2 className="flex items-center gap-2 text-xl font-semibold text-abnormal">
+            <AlertTriangle size={22} aria-hidden /> {t("Please contact your doctor today", "كلّم دكتورك النهارده")}
+          </h2>
+          <p className="mt-2 text-ink">
+            {t("These results are far outside the normal range. This does not mean something is wrong for sure, but a doctor should see them soon:",
+              "النتايج دي بعيدة جدًا عن الطبيعي. ده مش معناه إن فيه مشكلة أكيد، بس لازم دكتور يشوفها قريب:")}
+          </p>
+          <ul className="mt-2 list-disc ps-6 font-semibold text-ink">
+            {urgent.map((m) => (
+              <li key={m.marker}>{lang === "ar" ? m.name_ar : m.name_en}: {formatNumber(m.value)} {m.unit}</li>
+            ))}
+          </ul>
+          <p className="mt-2 text-sm text-muted">
+            {t("If you feel very unwell, go to the nearest emergency department.", "لو حاسس إنك تعبان جدًا، روح أقرب طوارئ.")}
+          </p>
+        </div>
+      )}
       <div className="rounded-2xl border border-line bg-surface p-5">
         <p className="text-sm text-muted">
           {t(`We read ${total} values from ${groups} test ${groups === 1 ? "group" : "groups"}`,
