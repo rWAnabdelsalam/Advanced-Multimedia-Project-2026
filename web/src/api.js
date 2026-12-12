@@ -7,11 +7,12 @@ import { compare } from "./engine/compare.js";
 // so the photo never leaves the device. Only accounts, saved results and the voice use the server
 // (Cloudflare Pages Functions in web/functions/).
 
-// Input: the photo File and optional sex ("male" / "female" / ""). Output: the analysis result.
-export async function analyzeReport(file, sex) {
+// Input: the photo File, optional sex ("male" / "female" / "") and onStage(name) for the loading steps.
+// Output: the analysis result.
+export async function analyzeReport(file, sex, onStage) {
   if (file.size > 15 * 1024 * 1024) throw new Error(tr("The image is larger than 15 MB.", "الصورة أكبر من 15 ميجا."));
   try {
-    return await analyze(file, sex || null);
+    return await analyze(file, sex || null, { onStage });
   } catch (e) {
     console.error(e);
     throw new Error(tr("We could not read this photo. Please try another one.", "مقدرناش نقرا الصورة دي. جرّب صورة تانية."));
@@ -51,6 +52,7 @@ export const recheck = async (r) => recheckResult(r);
 export const compareReports = async (previous, current) => compare(previous, current);
 export const authenticate = (mode, email, password) => call(`/account/${mode}`, "POST", { email, password });
 export const getProfiles = () => call("/account/me");
+export const deleteAccount = () => call("/account", "DELETE");
 export const addProfile = (name) => call("/profiles", "POST", { name });
 export const removeProfile = (id) => call(`/profiles/${id}`, "DELETE");
 export const saveRecord = (id, body) => call(`/profiles/${id}/records`, "POST", body);

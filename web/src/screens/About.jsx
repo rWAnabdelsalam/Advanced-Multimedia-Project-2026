@@ -50,8 +50,24 @@ export default function About() {
 
       <section className="rounded-2xl border border-line bg-surface p-5">
         <h2 className="flex items-center gap-2 font-display text-xl font-semibold"><Lock size={20} aria-hidden /> {t("Privacy", "الخصوصية")}</h2>
-        <p className="mt-2 text-sm text-muted">{t("Your photo is processed in memory and never saved. Signed-in users save only the numbers, never the photo.",
-          "صورتك بتتعالج في الذاكرة ومش بتتحفظ أبدًا. لو عندك حساب، بنحفظ الأرقام بس، مش الصورة.")}</p>
+        <ul className="mt-3 list-disc space-y-2 ps-5 text-sm text-ink/90">
+          {[
+            [t("Your photo stays on your device.", "صورتك بتفضل على جهازك."),
+              t("Checking, cleaning and reading the photo all run inside your browser (OpenCV.js and Tesseract.js). The photo is never uploaded or saved.",
+                "فحص الصورة وتنضيفها وقرايتها كله بيحصل جوه المتصفح (OpenCV.js و Tesseract.js). الصورة عمرها ما بتترفع ولا بتتحفظ.")],
+            [t("Only the voice uses an outside service.", "الصوت بس هو اللي بيستخدم خدمة برا."),
+              t("When you press \"Listen\", the short spoken summary text (test names, your numbers and whether they are normal, with no name or photo) is sent through our server to Google Gemini to turn it into speech. Nothing is sent if you don't press it.",
+                "لما تدوس \"اسمع\"، نص الملخص الصوتي (أسماء التحاليل وأرقامك وطبيعية ولا لأ، من غير اسمك ولا صورتك) بيتبعت من خلال السيرفر بتاعنا لـ Google Gemini عشان يتحوّل لصوت. لو مادوستش، مفيش حاجة بتتبعت.")],
+            [t("Guest mode saves nothing.", "وضع الضيف مش بيحفظ حاجة."),
+              t("Without an account, your results disappear when you close the page.", "من غير حساب، نتايجك بتختفي لما تقفل الصفحة.")],
+            [t("Signed in: only what you save.", "لو عامل حساب: اللي بتحفظه بس."),
+              t("Your email, a salted password hash, the names you give each person, and the numbers of results you press \"Save\" on (date, sex, tests, values). Stored in a Neon Postgres database. Never the photo.",
+                "إيميلك، وباسورد متشفّر، والأسامي اللي بتديها لكل شخص، وأرقام النتايج اللي بتدوس \"احفظ\" عليها (التاريخ والنوع والتحاليل والأرقام). محفوظين في قاعدة بيانات Neon Postgres. الصورة أبدًا.")],
+            [t("You can delete it.", "تقدر تمسحها."),
+              t("In \"My records\" you can delete one result, a person with all their results, or your whole account.",
+                "من \"نتايجي\" تقدر تمسح نتيجة واحدة، أو شخص بكل نتايجه، أو حسابك كله.")],
+          ].map(([head, text]) => <li key={head}><b>{head}</b> {text}</li>)}
+        </ul>
         <p className="mt-3 text-sm text-muted">{t("Lab Fahmi explains, it does not diagnose. It is a student project, not a medical device. Please review your results with your doctor.",
           "لاب فاهمي بيشرح، مش بيشخّص. ده مشروع طلبة، مش جهاز طبي. من فضلك راجع نتايجك مع دكتورك.")}</p>
       </section>

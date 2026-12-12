@@ -1,0 +1,18 @@
+<section id="imaging" class="mint" data-transition="fade">
+<div class="head">
+<p class="eyebrow">4 · Data analysis · Image processing · Abdelrahman</p>
+<h2>How OpenCV turns a phone photo into clean text</h2>
+</div>
+<table style="font-size:26px; color:#0E3527;">
+<tr><th style="width:20%;">Step</th><th style="width:36%;">OpenCV function</th><th>Problem it fixes</th></tr>
+<tr><td>0. Quality check</td><td>cv2.Laplacian(...).var()</td><td>Blurry, dark or tiny photo → ask for a retake</td></tr>
+<tr><td>1. Grayscale</td><td>cv2.cvtColor(BGR2GRAY)</td><td>Colour does not help to read text</td></tr>
+<tr><td>2. Resize</td><td>cv2.resize(INTER_CUBIC)</td><td>Small letters need enough pixels</td></tr>
+<tr><td>3. Denoise</td><td>cv2.fastNlMeansDenoising</td><td>Camera grain turning into fake letters</td></tr>
+<tr><td>4. Deskew</td><td>cv2.warpAffine</td><td>Tilted lines confuse the reader</td></tr>
+<tr><td>5. Contrast</td><td>cv2.createCLAHE</td><td>Shadows and faded ink</td></tr>
+<tr><td>6. Threshold</td><td>cv2.adaptiveThreshold</td><td>Uneven light: pure black text on white</td></tr>
+</table>
+<p class="lead">Result: exact reads go from <b>29.6%</b> to <b>95.8%</b>. Tools: OpenCV and NumPy.</p>
+<div class="foot"><p>Lab Fahmi · Image processing</p><img src="/_blob/c4f880d7fc17d234eca9c7b1ca8802e3" alt=""></div>
+</section>

@@ -59,3 +59,12 @@ export async function currentAccount(query, request) {
   if (!row || Date.now() / 1000 - row.created > SESSION_DAYS * 86400) throw new HttpError(401, "Please sign in.");
   return row.account_id;
 }
+
+// DELETE /account -> deletes the signed-in account and everything saved in it (permanent).
+export async function deleteAccount(query, account) {
+  await query("DELETE FROM records WHERE profile_id IN (SELECT id FROM profiles WHERE account_id = $1)", [account]);
+  await query("DELETE FROM profiles WHERE account_id = $1", [account]);
+  await query("DELETE FROM sessions WHERE account_id = $1", [account]);
+  await query("DELETE FROM accounts WHERE id = $1", [account]);
+  return { deleted: true };
+}

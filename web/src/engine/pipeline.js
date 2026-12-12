@@ -49,7 +49,11 @@ function toDataUrl(mat, width = 700) {
 
 // Input: photo File, optional sex, and switches for preprocessing and the quality check.
 // Output: the same JSON the Python /analyze endpoint returns.
-export async function analyze(file, sex = null, { clean = true, check = true } = {}) {
+// onStage(name) is called as each step starts: "quality", "clean", "read", "check", "explain".
+export async function analyze(file, sex = null, { clean = true, check = true, onStage = () => {} } = {}) {
+  // tell the screen which step starts, then give the browser a moment to show it before the heavy work
+  const stage = async (name) => { onStage(name); await new Promise((r) => setTimeout(r, 30)); };
+  await stage("quality");
   await loadOpenCV();
   const photo = await decode(file);
   const img = cv.imread(photo);
@@ -61,17 +65,15 @@ export async function analyze(file, sex = null, { clean = true, check = true } =
     [img, gray].forEach((m) => m.delete());
     return out;
   }
+  await stage("clean");
   const done = clean ? preprocess(img) : { clean: gray, stages: {}, angle: 0 };
+  await stage("read");
   const canvas = document.createElement("canvas");
   cv.imshow(canvas, done.clean);
-  const lines = await readLines(canvas);
-  const texts = lines.map((l) => l.text);
-  const text = texts.join("\n");
-  sex = sex || detectSex(text);
-  const [known, unknown] = parseReport(texts);
-  attachSources(known, unknown, lines);
-  const result = { quality, skew_angle: done.angle, sex, ...finish(known, unknown, sex, detectPanels(text)),
-    disclaimer_ar: TEMPLATES.disclaimer, disclaimer_en: DISCLAIMER_EN, ocr_lines: texts };
+  const lines = await readLines(canvas, canvas.width, canvas.height);
+  await stage("check");
+  const result = { quality, skew_angle: done.angle, ...interpret(lines, sex) };
+  await stage("explain");
   result.stages = { original: toDataUrl(img) };
   for (const [name, mat] of Object.entries(done.stages)) result.stages[name] = toDataUrl(mat);
   if (done.stages.straight) {
@@ -82,8 +84,20 @@ export async function analyze(file, sex = null, { clean = true, check = true } =
   return result;
 }
 
+// Input: OCR lines and an optional sex. Output: sex, panels, summary, questions... (no images).
+// Used by analyze() in the browser and by the evaluation script in web/eval/, so both test the same code.
+export function interpret(lines, sex = null) {
+  const texts = lines.map((l) => l.text);
+  const text = texts.join("\n");
+  sex = sex || detectSex(text);
+  const [known, unknown] = parseReport(texts);
+  attachSources(known, unknown, lines);
+  return { sex, ...finish(known, unknown, sex, detectPanels(text)),
+    disclaimer_ar: TEMPLATES.disclaimer, disclaimer_en: DISCLAIMER_EN, ocr_lines: texts };
+}
+
 // Input: the result after the user confirmed a value. Output: panels, summary... recalculated.
 export function recheck(result) {
-  const known = result.panels.flatMap((p) => p.markers.map((m) => (m.confirmed ? { ...m, decimal_fixed: false } : { ...m })));
+  const known = result.panels.flatMap((p) => p.markers.map((m) => (({ ...m }))));
   return finish(known, result.unknown, result.sex, result.panels.map((p) => p.id));
 }

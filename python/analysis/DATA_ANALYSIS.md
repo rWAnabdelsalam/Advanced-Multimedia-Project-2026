@@ -76,7 +76,7 @@ The test set has **30 synthetic report images** that we made ourselves. The app 
 - **Speed:** preprocessing raises the average time from 0.66 s to 1.10 s per image (1.5 s at most). That is cheap for a 3× gain in accuracy.
 
 ## 6. Rating accuracy
-A confusion heatmap compares the true rating with the app's rating (low / normal / high). They **agree 96.3%** of the time, and most of the disagreements come from the few misread values.
+A confusion heatmap compares the true rating with the app's rating (low / normal / high). They **agree 96.3%** of the time in this notebook, which uses the male range for every report. Re-checked with each report’s own sex in `compare_versions.py`, agreement is **99.0%** on the 301 values the app rates without asking (see EVALUATION.md).
 
 ## 7. Correlation
 A heatmap of the CBC values shows correlations near 0. This is expected: the synthetic values were generated independently. Real patients would show links, such as hemoglobin with hematocrit.

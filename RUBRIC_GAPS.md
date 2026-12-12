@@ -83,7 +83,7 @@ Also add the **acquisition method in one line**: "phone camera via the browser (
 - Name the NLP technique: **fuzzy string matching (SequenceMatcher / difflib) and regular expressions**.
 - Name the analytics tools in one place: pandas, NumPy, matplotlib, seaborn, Jupyter.
 - One line explaining why no model was trained: rules are traceable and safe for medical text, and we had no labelled data. Graders often ask this.
-- Add the **online vs. Python accuracy** (91.4% vs. 95.8% exact) on the "online" slide. It shows we measured both instead of assuming.
+- Add the **online vs. Python accuracy** (85.3% exact, 92.7% with accepted suggestions, vs. 95.8% exact; see EVALUATION.md) on the "online" slide. It shows we measured both instead of assuming.
 
 ## 5. Data visualization (2)
 

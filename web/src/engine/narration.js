@@ -9,11 +9,14 @@ const MAX_DETAILED = 4; // results explained one by one; the rest are only named
 // Input: a number. Output: its text without changing it (13.0 -> '13', 4.25 -> '4.25').
 export const num = (v) => String(Number(v));
 
-// Input: a result. Output: true if it is past a panic limit AND the reading is confirmed.
-export function isCritical(r) {
+// Input: a result. Output: true if the number is past a panic limit (whether or not it is confirmed).
+export function pastDangerLimit(r) {
   const [lo, hi] = N.critical_limits[r.marker] || [null, null];
-  return !r.uncertain && ((lo !== null && r.value < lo) || (hi !== null && r.value > hi));
+  return (lo !== null && r.value < lo) || (hi !== null && r.value > hi);
 }
+
+// Input: a result. Output: true if it is past a panic limit AND the user/OCR is sure of it.
+export const isCritical = (r) => !r.uncertain && pastDangerLimit(r);
 
 // Input: limits (null = none). Output: the spoken normal range.
 export function rangeText(lo, hi) {

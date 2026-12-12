@@ -1,0 +1,12 @@
+<section id="imaging-code">
+<div class="head">
+<p class="eyebrow">4 · Data analysis · Image processing code · Abdelrahman</p>
+<h2>Finding the tilt: the angle where text lines look sharpest</h2>
+</div>
+<p class="lead" style="width:1600px;">We try every angle from −6° to +6°. When lines are straight, rows switch between full of ink and empty, so the row sums vary the most.</p>
+<div style="display:flex; flex-direction:column; gap:12px;">
+<p class="file">backend/preprocess.py</p>
+<p class="code"><span class="k">def</span> find_skew_angle(gray):<br>&#160;&#160;&#160;&#160;ink = cv2.adaptiveThreshold(small, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY_INV, 15, 10)<br>&#160;&#160;&#160;&#160;<span class="k">for</span> angle <span class="k">in</span> np.arange(-6, 6.25, 0.25):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;score = np.var(rotate(ink, angle, fill=0).sum(axis=1))&#160;&#160;&#160;<span class="c"># ink per row</span><br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="k">if</span> score &gt; best_score: best_angle, best_score = angle, score<br><br><span class="k">def</span> preprocess(img):<br>&#160;&#160;&#160;&#160;smooth = denoise(resize(to_gray(img)))<br>&#160;&#160;&#160;&#160;straight = rotate(smooth, find_skew_angle(smooth))<br>&#160;&#160;&#160;&#160;<span class="k">return</span> binarize(boost_contrast(straight))&#160;&#160;&#160;&#160;<span class="c"># CLAHE, then adaptive threshold</span></p>
+</div>
+<div class="foot"><p>Lab Fahmi · Image processing</p><img src="/_blob/c4f880d7fc17d234eca9c7b1ca8802e3" alt=""></div>
+</section>

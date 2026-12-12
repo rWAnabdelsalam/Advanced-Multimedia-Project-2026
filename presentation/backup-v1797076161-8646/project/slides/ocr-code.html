@@ -1,0 +1,16 @@
+<section id="ocr-code">
+<div class="head">
+<p class="eyebrow">4 · Data analysis · OCR code · Rwan</p>
+<h2>Tesseract reads the words, and where each one is</h2>
+</div>
+<div class="grid3">
+<div class="card"><x-icon name="Search"></x-icon><h3>--psm 6</h3><p class="txt">Read the page as one block, so each table row stays on one line.</p></div>
+<div class="card"><x-icon name="Activity"></x-icon><h3>Confidence</h3><p class="txt">Below 70, the app asks the user to confirm the number.</p></div>
+<div class="card"><x-icon name="Link"></x-icon><h3>Position</h3><p class="txt">Powers “show where we read it” on the photo.</p></div>
+</div>
+<div style="display:flex; flex-direction:column; gap:12px;">
+<p class="file">backend/ocr.py</p>
+<p class="code">data = pytesseract.image_to_data(img, lang="eng", config="--psm 6", output_type=Output.DICT)<br><span class="k">for</span> i, text <span class="k">in</span> enumerate(data["text"]):<br>&#160;&#160;&#160;&#160;key = (data["block_num"][i], data["par_num"][i], data["line_num"][i])&#160;&#160;&#160;<span class="c"># group words into lines</span><br>&#160;&#160;&#160;&#160;rows.setdefault(key, []).append((text, data["left"][i], data["top"][i], ..., data["conf"][i]))<br><br>"box": [left / width, top / height, ...]&#160;&#160;&#160;&#160;<span class="c"># as fractions, so it fits any screen size</span></p>
+</div>
+<div class="foot"><p>Lab Fahmi · OCR</p><img src="/_blob/c4f880d7fc17d234eca9c7b1ca8802e3" alt=""></div>
+</section>

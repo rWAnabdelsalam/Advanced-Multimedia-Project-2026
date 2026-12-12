@@ -94,7 +94,7 @@ These are not one person's part. They are the glue that turns our pipeline into 
 
 > "This is the original Python code. To put the app online for free, without one of our laptops running it, we asked Claude to convert it to JavaScript with a React website. Each Python file has a JavaScript twin with the same name and the same functions, for example `python/backend/preprocess.py` → `web/src/engine/preprocess.js`. It uses OpenCV.js and Tesseract.js, the same libraries compiled for the browser, so the photo is processed on the user's phone and never uploaded."
 
-If asked about accuracy: the Python version reads **95.8%** of values exactly, the online one **91.4%**. OpenCV.js does not include one denoising filter (`fastNlMeansDenoising`). When we fed it images cleaned by our Python code, it scored 95.3%, so the gap comes only from that filter.
+If asked about accuracy: on the same 30 reports both versions find 98.4% of values. Python reads 95.8% exactly; the website 85.3%, or 92.7% once the user accepts its decimal-point suggestions. Unsure values are never rated until the user confirms them. Details: `python/analysis/EVALUATION.md`.
 
 ---
 

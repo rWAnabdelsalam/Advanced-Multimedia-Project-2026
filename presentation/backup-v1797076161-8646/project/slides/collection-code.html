@@ -1,0 +1,12 @@
+<section id="collection-code">
+<div class="head">
+<p class="eyebrow">3 · Data collection · Code · Ramez</p>
+<h2>Fake reports that look like real phone photos</h2>
+</div>
+<p class="lead" style="width:1600px;">Pillow draws an A4 report with random panels, fonts and test-name aliases (about 65% normal values). Then NumPy adds what real photos suffer from: tilt, blur, a shadow and sensor noise.</p>
+<div style="display:flex; flex-direction:column; gap:12px;">
+<p class="file">data/phone_effects.py</p>
+<p class="code"><span class="k">def</span> phone_effects(img):<br>&#160;&#160;&#160;&#160;img = img.rotate(random.uniform(-4, 4), expand=True, fillcolor=255)&#160;&#160;&#160;&#160;&#160;&#160;<span class="c"># tilt</span><br>&#160;&#160;&#160;&#160;img = img.filter(ImageFilter.GaussianBlur(random.uniform(0.3, 1.2)))&#160;&#160;&#160;<span class="c"># out of focus</span><br>&#160;&#160;&#160;&#160;a = np.asarray(img, dtype=np.float32)<br>&#160;&#160;&#160;&#160;shadow = np.linspace(random.uniform(0.55, 0.9), 1.0, a.shape[1])&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="c"># one side darker</span><br>&#160;&#160;&#160;&#160;a = a * shadow<br>&#160;&#160;&#160;&#160;a = a + np.random.normal(0, random.uniform(3, 10), a.shape)&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="c"># camera noise</span><br>&#160;&#160;&#160;&#160;<span class="k">return</span> Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))</p>
+</div>
+<div class="foot"><p>Lab Fahmi · Data collection</p><img src="/_blob/c4f880d7fc17d234eca9c7b1ca8802e3" alt=""></div>
+</section>

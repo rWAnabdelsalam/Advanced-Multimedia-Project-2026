@@ -1,7 +1,7 @@
 // Cloudflare Pages Function: every /api/... request lands here and is sent to the right handler
 // in web/server/ (the JavaScript versions of the Python API files). Same routes as the FastAPI app.
 import { connect } from "../../server/db.js";
-import { currentAccount, login, register } from "../../server/auth.js";
+import { currentAccount, deleteAccount, login, register } from "../../server/auth.js";
 import { addProfile, deleteProfile, deleteRecord, listRecords, me, saveRecord } from "../../server/records.js";
 import { speak } from "../../server/speech.js";
 import { HttpError, json } from "../../server/http.js";
@@ -19,6 +19,7 @@ export async function onRequest({ request, env, params }) {
     if (route === "POST /account/login") return json(await login(query, body));
     const account = await currentAccount(query, request); // everything below needs a signed-in user
     if (route === "GET /account/me") return json(await me(query, account));
+    if (route === "DELETE /account") return json(await deleteAccount(query, account));
     if (route === "POST /profiles") return json(await addProfile(query, account, body));
     if (route === "DELETE /profiles/:id") return json(await deleteProfile(query, account, id));
     if (route === "POST /profiles/:id/records") return json(await saveRecord(query, account, id, body));

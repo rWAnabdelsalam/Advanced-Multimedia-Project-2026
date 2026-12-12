@@ -75,7 +75,7 @@ export default function App() {
         )}
         {screen === "about" && <About />}
         {screen === "auth" && <Auth onDone={signedIn} />}
-        {screen === "records" && email && <Records />}
+        {screen === "records" && email && <Records onAccountDeleted={signOut} />}
       </main>
     </div>
     </LangContext.Provider>

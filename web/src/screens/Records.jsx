@@ -2,12 +2,12 @@
 // saved result, and a chart per test. Photos are never stored; only numbers and analysis.
 import { useEffect, useState } from "react";
 import { Trash2, UserPlus } from "lucide-react";
-import { addProfile, compareReports, getProfiles, getRecords, removeProfile, removeRecord } from "../api.js";
+import { addProfile, compareReports, deleteAccount, getProfiles, getRecords, removeProfile, removeRecord } from "../api.js";
 import TrendChart from "../components/TrendChart.jsx";
 import { useLang } from "../i18n.js";
 
 // Input: none (uses the saved login). Output: the records screen.
-export default function Records() {
+export default function Records({ onAccountDeleted }) {
   const { lang, t } = useLang();
   const [profiles, setProfiles] = useState([]);
   const [active, setActive] = useState(null);
@@ -20,13 +20,13 @@ export default function Records() {
   const load = guard(async (id) => {
     const recs = await getRecords(id);
     setRecords(recs);
-    setChange(recs.length > 1 ? (await compareReports(recs.at(-2).markers, recs.at(-1).markers)).explanation_ar : "");
+    setChange(recs.length > 1 ? await compareReports(recs.at(-2).markers, recs.at(-1).markers) : null);
   });
   useEffect(() => { guard(async () => { const d = await getProfiles(); setProfiles(d.profiles); setActive(d.profiles[0]?.id ?? null); })(); }, []);
   useEffect(() => { if (active) load(active); }, [active]);
 
   const series = {}; // test -> its points over time
-  records.forEach((r) => r.markers.forEach((m) => {
+  records.forEach((r) => r.markers.filter((m) => !m.uncertain).forEach((m) => { // unverified numbers stay out of trends
     (series[m.marker] ||= { meta: m, points: [] }).meta = m;
     series[m.marker].points.push({ date: r.taken_at, value: m.value, status: m.status });
   }));
@@ -52,7 +52,7 @@ export default function Records() {
       </div>
 
       {records.length === 0 && <p className="rounded-2xl border border-line bg-surface p-5">{t(`No saved results for ${current?.name ?? ""} yet. Analyze a report and press "Save" to see it here.`, `مفيش نتايج محفوظة لـ${current?.name ?? ""} لسه. حلّل تقرير واضغط "احفظ" وهتلاقيه هنا.`)}</p>}
-      {change && <p className="whitespace-pre-line rounded-2xl bg-primary/5 p-5 text-sm"><b>{t("Change since last time:", "التغيّر عن آخر مرة:")}</b>{"\n"}<span dir="rtl" lang="ar" className="font-arabic">{change}</span></p>}
+      {change && <p className="whitespace-pre-line rounded-2xl bg-primary/5 p-5 text-sm"><b>{t("Change since last time:", "التغيّر عن آخر مرة:")}</b>{"\n"}{lang === "ar" ? change.explanation_ar : change.explanation_en}</p>}
       {charts.length > 0 && <div className="grid gap-3 sm:grid-cols-2">{charts.map((s) => <TrendChart key={s.meta.marker} points={s.points} range={s.meta.range} name={lang === "ar" ? s.meta.name_ar : s.meta.name_en} unit={s.meta.unit} />)}</div>}
       {records.length === 1 && <p className="text-sm text-muted">{t("Save another report for the same person to see charts over time.", "عشان تشوف الرسوم البيانية، احفظ تحليل تاني لنفس الشخص.")}</p>}
 
@@ -61,7 +61,7 @@ export default function Records() {
           {[...records].reverse().map((r) => (
             <li key={r.id} className="flex items-center justify-between p-4 text-sm">
               <span dir="ltr" className="font-display">{r.taken_at}</span>
-              <span className="text-muted">{r.markers.length} {t("values", "رقم")} · {r.markers.filter((m) => m.status !== "normal").length} {t("need attention", "محتاج انتباه")}</span>
+              <span className="text-muted">{r.markers.length} {t("values", "رقم")} · {r.markers.filter((m) => m.status === "low" || m.status === "high").length} {t("outside normal", "برا الطبيعي")}</span>
               <button aria-label={t("Delete this result", "امسح النتيجة دي")} onClick={guard(async () => { await removeRecord(r.id); await load(active); })} className="text-muted hover:text-abnormal"><Trash2 size={16} aria-hidden /></button>
             </li>
           ))}
@@ -75,6 +75,12 @@ export default function Records() {
           setProfiles(rest); setActive(rest[0]?.id ?? null); setRecords([]); setChange("");
         })} className="text-xs text-muted hover:text-abnormal">{t(`Delete "${current.name}" and all their results`, `امسح "${current.name}" وكل نتايجه`)}</button>
       )}
+      <button onClick={guard(async () => {
+        if (!window.confirm(t("Delete your account, every person and every saved result for good? This cannot be undone.",
+          "تمسح حسابك وكل الأشخاص وكل النتايج المحفوظة نهائيًا؟ مش هينفع ترجّعهم."))) return;
+        await deleteAccount();
+        onAccountDeleted();
+      })} className="block text-xs text-muted hover:text-abnormal">{t("Delete my account and all saved data", "امسح حسابي وكل البيانات المحفوظة")}</button>
     </section>
   );
 }

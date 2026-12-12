@@ -5,7 +5,7 @@ import { AlertTriangle, Eye, Info } from "lucide-react";
 import ConfirmValue from "./ConfirmValue.jsx";
 import SourceView from "./SourceView.jsx";
 import RangeBar from "./RangeBar.jsx";
-import { formatNumber, statusOf, TONE, verdict } from "./status.js";
+import { formatNumber, rangeSource, statusOf, TONE, verdict } from "./status.js";
 import { useLang } from "../i18n.js";
 
 // Input: one marker result, the page image + size (for "see where it was read"), onConfirm(marker, value).
@@ -30,15 +30,16 @@ export default function MarkerCard({ marker, source, size, onConfirm }) {
       </div>
 
       <span className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${style.soft} ${style.text}`}>{label}</span>
-      <RangeBar marker={marker} tone={tone} />
+      {!marker.uncertain && <RangeBar marker={marker} tone={tone} />}
 
       {marker.uncertain && (
-        <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-edge">
-          <AlertTriangle size={14} aria-hidden /> {t("Please check this number on the paper", "راجع الرقم ده في الورقة")}
+        <p className={`mt-2 flex items-start gap-1.5 text-sm font-medium ${marker.verify_urgent ? "text-abnormal" : "text-ink"}`}>
+          <AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden /> {lang === "ar" ? marker.note_ar : marker.note_en}
         </p>
       )}
       <p className="mt-2 text-sm font-medium text-ink">{verdict(marker, t)}</p>
-      {lang === "ar" && (marker.status !== "normal" || marker.near_edge || marker.check_value) && <p className="mt-1 text-sm text-ink/90">{marker.text_ar}</p>}
+      <p className="mt-0.5 text-xs text-muted">{rangeSource(marker, t)}</p>
+      {lang === "ar" && !marker.uncertain && (marker.status !== "normal" || marker.near_edge) && <p className="mt-1 text-sm text-ink/90">{marker.text_ar}</p>}
       {about && (
         <div className="mt-3 flex gap-2 rounded-xl bg-primary/5 p-3 text-sm text-ink/90">
           <Info size={16} className="mt-0.5 shrink-0 text-primary" aria-hidden />
@@ -51,7 +52,7 @@ export default function MarkerCard({ marker, source, size, onConfirm }) {
         </button>
       )}
       {showSource && <SourceView marker={marker} source={source} size={size} />}
-      {marker.uncertain && onConfirm && <ConfirmValue marker={marker} onConfirm={(v) => onConfirm(marker, v)} />}
+      {marker.uncertain && marker.unit_ok !== false && onConfirm && <ConfirmValue marker={marker} onConfirm={(v) => onConfirm(marker, v)} />}
     </article>
   );
 }

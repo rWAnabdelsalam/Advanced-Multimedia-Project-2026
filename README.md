@@ -1,6 +1,6 @@
 # Lab Fahmi — افهم نتائج تحاليلك
 
-**Understand your blood test.** Take a photo of your lab report: Lab Fahmi reads every number, tells you if it is low, normal or high, and explains each result in simple Egyptian Arabic, with a voice.
+**Understand your blood test.** Take a photo of your lab report: Lab Fahmi extracts the blood test values, asks you to verify any number it is unsure about, tells you if each is low, normal or high, and explains each result in simple Egyptian Arabic, with a voice.
 
 **Live website:** https://labfahmi.pages.dev
 Advanced Multimedia project, 2026. Team: Rwan, Darine, Ramez, Abdelrahman, Mohamed. Who did what: [TEAM.md](TEAM.md).
@@ -42,14 +42,14 @@ The Python version needs Tesseract and OpenCV installed on a computer, so the we
 * **OpenCV.js** and **Tesseract.js** are the same libraries compiled to run inside the browser, so the photo is processed **on the user's phone** and is never uploaded.
 * **Cloudflare Pages** hosts the website and runs the small server part (accounts, saved results in a Neon Postgres database, the Gemini voice).
 
-One honest difference: OpenCV.js does not include the `fastNlMeansDenoising` filter used in `python/backend/preprocess.py`. The online version uses a bilateral + median filter and then deletes tiny ink specks after the threshold (`removeSpecks` in `web/src/engine/preprocess.js`). We measured both on the same 30 reports:
+One honest difference: OpenCV.js does not include the `fastNlMeansDenoising` filter used in `python/backend/preprocess.py`. The online version uses a median + bilateral filter and then deletes tiny ink specks after the threshold (`removeSpecks` in `web/src/engine/preprocess.js`). We measured both on the same 30 reports (382 values); full table in [EVALUATION.md](python/analysis/EVALUATION.md):
 
-| Version | Values found | Read exactly |
-|---|---|---|
-| Original Python (OpenCV + Tesseract 5) | 98.4% | 95.8% |
-| Online JavaScript (OpenCV.js + Tesseract.js) | 98.4% | 91.4% |
+| Version | Found | Read exactly | Exact after accepting decimal suggestion | Wrong shown without warning | Seconds / report |
+|---|---|---|---|---|---|
+| Original Python (OpenCV + Tesseract 5) | 98.4% | 95.8% | 95.8% | 4 | 1.1 |
+| Online JavaScript (OpenCV.js + Tesseract.js) | 98.4% | 85.3% | 92.7% | 5 | 1.7 |
 
-When we fed images cleaned by the Python code into Tesseract.js it scored 95.3% exact, so the small gap comes only from the missing filter, not from the OCR. Values the app is unsure about are still marked "please check".
+Tesseract.js loses the decimal point more often (46 values). The website never changes a number itself: it keeps what it read, suggests the corrected value and does not rate it until the user confirms. Run it yourself: `cd web && npm run eval` then `python python/analysis/compare_versions.py`. Tests: `cd web && npm test`.
 
 ## Run the original Python version
 

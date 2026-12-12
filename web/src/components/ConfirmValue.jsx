@@ -9,7 +9,7 @@ export default function ConfirmValue({ marker, onConfirm }) {
   const ok = value !== "" && Number.isFinite(Number(value));
   return (
     <div className="mt-3 rounded-xl bg-edge/10 p-3 text-sm">
-      <p className="font-medium text-ink">{t("We are not sure we read this number correctly. Look at the paper (tap \"Show where we read it\") and type the right number:", "مش متأكدين إن الرقم ده اتقرا صح. بُص على الورقة (من \"شوف مكانه\") وأكّد الرقم:")}</p>
+      <p className="font-medium text-ink">{t("Type the number exactly as printed (tap \"Show where we read it\" to see it), then press Confirm:", "اكتب الرقم زي ما هو مكتوب في الورقة (من \"شوف مكانه\")، ودوس أكّد:")}</p>
       <div dir="ltr" className="mt-2 flex items-center gap-2">
         <input type="number" step="any" value={value} onChange={(e) => setValue(e.target.value)}
           className="w-28 rounded-lg border border-line bg-surface px-3 py-1.5 font-display" />

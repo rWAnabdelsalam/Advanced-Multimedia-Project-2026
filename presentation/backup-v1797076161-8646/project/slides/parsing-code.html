@@ -1,0 +1,16 @@
+<section id="parsing-code">
+<div class="head">
+<p class="eyebrow">4 · Data analysis · Parsing code · Mohamed</p>
+<h2>Finding the test name and its number, even when OCR slips</h2>
+</div>
+<div class="grid3">
+<div class="card"><h3>Look-alike letters</h3><p class="txt">“8.G.0.T” and “S.G.O.T” both become “sgot”.</p></div>
+<div class="card"><h3>Fuzzy names</h3><p class="txt">difflib accepts “Hacmeglobin” at 80%+ similarity.</p></div>
+<div class="card"><h3>Lost decimal point</h3><p class="txt">Hemoglobin 132 is impossible, so it becomes 13.2 and is flagged.</p></div>
+</div>
+<div style="display:flex; flex-direction:column; gap:12px;">
+<p class="file">backend/names.py · backend/parser.py</p>
+<p class="code">LOOK_ALIKE = {"0": "o", "1": "l", "i": "l", "|": "l", "8": "s", "5": "s"}<br>NUMBER = re.compile(r"([&lt;&gt;]?)\s*(?&lt;![\w.])(\d+(?:[.,]\d+)*)(?![\d.,]*\d|st\b|nd\b|rd\b|th\b)")<br>score = SequenceMatcher(None, name, alias).ratio()&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="c"># 0 to 1</span><br><span class="k">if</span> "." <span class="k">not in</span> found.group(2) <span class="k">and</span> value &gt; marker["max"] &gt;= value / 10:<br>&#160;&#160;&#160;&#160;value, fixed = value / 10, True&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="c"># put the point back, ask the user</span></p>
+</div>
+<div class="foot"><p>Lab Fahmi · Parsing</p><img src="/_blob/c4f880d7fc17d234eca9c7b1ca8802e3" alt=""></div>
+</section>

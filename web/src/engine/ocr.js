@@ -6,7 +6,7 @@ let worker = null;
 
 // Output: a ready Tesseract worker (made once). PSM 6 = "treat the page as one block of text",
 // which keeps each table row (name, value, unit, range) together on one line.
-async function getWorker() {
+export async function getWorker() {
   if (!worker) {
     worker = await createWorker("eng");
     await worker.setParameters({ tessedit_pageseg_mode: "6" });
@@ -30,16 +30,17 @@ export function lineInfo(words, width, height) {
   };
 }
 
-// Input: a canvas holding the clean image. Output: list of lines (see lineInfo), top to bottom.
-export async function readLines(canvas) {
+// Input: the clean image (a canvas in the browser, PNG bytes in the test script) and its size.
+// Output: list of lines (see lineInfo), top to bottom.
+export async function readLines(image, width, height) {
   const w = await getWorker();
-  const { data } = await w.recognize(canvas, {}, { blocks: true });
+  const { data } = await w.recognize(image, {}, { blocks: true });
   const lines = [];
   for (const block of data.blocks || [])
     for (const para of block.paragraphs)
       for (const line of para.lines) {
         const words = line.words.filter((x) => x.text.trim()).map((x) => ({ ...x, text: x.text.trim() }));
-        if (words.length) lines.push(lineInfo(words, canvas.width, canvas.height));
+        if (words.length) lines.push(lineInfo(words, width, height));
       }
   return lines;
 }

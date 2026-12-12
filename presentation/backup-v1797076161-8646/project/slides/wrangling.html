@@ -1,0 +1,17 @@
+<section id="wrangling">
+<div class="head">
+<p class="eyebrow">3 · Data engineering · Ramez</p>
+<h2>Cleaning and joining the data with pandas</h2>
+</div>
+<div class="row">
+<div class="card fade" style="--i:0; flex:1;"><p class="tag">1</p><h3>Check</h3><p class="txt">Types, missing values, duplicates</p></div>
+<div class="card fade" style="--i:1; flex:1;"><p class="tag">2</p><h3>Clean</h3><p class="txt">Numbers only, tidy names</p></div>
+<div class="card fade" style="--i:2; flex:1;"><p class="tag">3</p><h3>Merge</h3><p class="txt">True values with what the app read</p></div>
+<div class="card fade" style="--i:3; flex:1;"><p class="tag">4</p><h3>Features</h3><p class="txt">found, exact, error type, status</p></div>
+</div>
+<div style="display:flex; flex-direction:column; gap:12px;">
+<p class="file">analysis/01_data_engineering.ipynb</p>
+<p class="code"><span class="k">def</span> clean(df, value_col):<br>&#160;&#160;&#160;&#160;df["marker"] = df["marker"].astype(str).str.strip().str.lower()<br>&#160;&#160;&#160;&#160;df[value_col] = pd.to_numeric(df[value_col], errors="coerce")&#160;&#160;&#160;&#160;<span class="c"># text that is not a number becomes NaN</span><br>&#160;&#160;&#160;&#160;<span class="k">return</span> df.dropna(subset=[value_col]).drop_duplicates()<br><br>part = truth.merge(raw, on=["file", "marker"], how="left")&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="c"># a missed value stays as a row</span><br>df["exact"] = df["found"] &amp; np.isclose(df["value_read"], df["value"])</p>
+</div>
+<div class="foot"><p>Lab Fahmi · Data analysis</p><img src="/_blob/c4f880d7fc17d234eca9c7b1ca8802e3" alt=""></div>
+</section>

@@ -14,7 +14,8 @@ export default function PanelTabs({ panels, source, size, onConfirm }) {
     <section>
       <div role="tablist" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
         {panels.map((p) => {
-          const flagged = p.markers.filter((m) => m.status !== "normal").length;
+          const flagged = p.markers.filter((m) => m.status === "low" || m.status === "high").length;
+          const toCheck = p.markers.filter((m) => m.uncertain).length;
           const selected = p.id === current.id;
           return (
             <button key={p.id} role="tab" aria-selected={selected} onClick={() => setActive(p.id)}
@@ -25,6 +26,11 @@ export default function PanelTabs({ panels, source, size, onConfirm }) {
               {flagged > 0 && (
                 <span className={`rounded-full px-1.5 font-display text-xs ${selected ? "bg-white text-abnormal" : "bg-abnormal text-white"}`}>
                   {flagged}
+                </span>
+              )}
+              {toCheck > 0 && (
+                <span title={t("to check", "محتاج مراجعة")} className={`rounded-full border border-dashed px-1.5 font-display text-xs ${selected ? "border-white text-white" : "border-ink/50 text-ink"}`}>
+                  ?{toCheck}
                 </span>
               )}
             </button>

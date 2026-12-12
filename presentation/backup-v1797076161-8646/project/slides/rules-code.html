@@ -1,0 +1,21 @@
+<section id="rules-code">
+<div class="head">
+<p class="eyebrow">4 · Data analysis · Rules code · Mohamed</p>
+<h2>Plain if/else rules, never an AI guess</h2>
+</div>
+<div class="split" style="grid-template-columns:1fr 1fr;">
+<div style="display:flex; flex-direction:column; gap:12px;">
+<p class="file">backend/rules.py</p>
+<p class="code"><span class="k">def</span> classify(value, low, high):<br>&#160;&#160;<span class="k">if</span> value &lt; low: <span class="k">return</span> "low"<br>&#160;&#160;<span class="k">if</span> value &gt; high: <span class="k">return</span> "high"<br>&#160;&#160;near = abs(value - limit) &lt;= 0.05 * limit<br>&#160;&#160;<span class="k">return</span> "normal", near<br><br><span class="c"># 5x past a limit = probably</span><br><span class="c"># misread: ask the user</span><br>FAR = 5</p>
+</div>
+<div style="display:flex; flex-direction:column; gap:20px;">
+<p class="file">data/marker_info.json → every result card</p>
+<div class="card" style="gap:12px;">
+<h3 class="ar" dir="rtl" style="text-align:right;">يعني إيه التحليل ده؟</h3>
+<p class="txt ar" dir="rtl" style="text-align:right;">AST (أو SGOT) إنزيم موجود جوه خلايا الكبد والعضلات والقلب. لما الخلايا دي تتعب بيخرج للدم فيعلى.</p>
+</div>
+<p class="txt">If sex is unknown we use the widest range, so a normal value is never flagged. 42 tests have a plain explanation in Egyptian Arabic and English.</p>
+</div>
+</div>
+<div class="foot"><p>Lab Fahmi · Rules</p><img src="/_blob/c4f880d7fc17d234eca9c7b1ca8802e3" alt=""></div>
+</section>

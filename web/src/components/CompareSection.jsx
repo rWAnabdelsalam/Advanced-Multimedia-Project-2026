@@ -36,7 +36,7 @@ export default function CompareSection({ current, onDone }) {
       {error && <p className="mt-3 text-sm text-abnormal">{error}</p>}
       {data && (
         <>
-          <p dir="rtl" lang="ar" className="mt-4 whitespace-pre-line rounded-xl bg-primary/5 p-3 font-arabic text-sm">{data.explanation_ar}</p>
+          <p className="mt-4 whitespace-pre-line rounded-xl bg-primary/5 p-3 text-sm">{lang === "ar" ? data.explanation_ar : data.explanation_en}</p>
           <ul className="mt-3 divide-y divide-line">
             {data.rows.map((r) => (
               <li key={r.marker} className="py-3 text-sm">
@@ -47,7 +47,7 @@ export default function CompareSection({ current, onDone }) {
                     {!r.skip && <span className="ml-2 text-muted">({r.diff > 0 ? "+" : ""}{formatNumber(r.diff)})</span>}
                   </span>
                 </div>
-                {r.skip ? <p className="mt-1 text-xs text-edge">{r.skip}</p> : (
+                {r.skip ? <p className="mt-1 text-xs text-edge">{lang === "ar" ? r.skip : r.skip_en}</p> : (
                   <div dir="ltr" className="mt-2 space-y-1" aria-hidden>
                     {[[t("Before", "قبل"), r.prev, "bg-muted/50"], [t("Now", "دلوقتي"), r.cur, "bg-primary"]].map(([label, v, color]) => (
                       <div key={label} className="flex items-center gap-2 text-xs text-muted">

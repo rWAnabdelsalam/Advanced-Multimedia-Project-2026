@@ -36,12 +36,31 @@ export function parseLine(line) {
   const marker = MARKERS[key];
   let value = toFloat(found[2]);
   if (marker.count_scale && value >= 1000) value /= marker.count_scale; // 250,000/uL -> 250 x10^3/uL
-  let fixed = false;
-  // OCR often loses the tiny decimal point (13.2 -> 132). If the value is impossible for a
-  // human ('max') but /10 is possible, put the point back and flag it.
-  if (!found[2].includes(".") && marker.max && value > marker.max && marker.max >= value / 10) [value, fixed] = [value / 10, true];
-  return { marker: key, panel: marker.panel, value, decimal_fixed: fixed, qualifier: found[1], unit: marker.unit,
-    line, unit_read: readUnit(rest.slice(found.index + found[0].length)) };
+  // OCR often loses the tiny decimal point (13.2 -> 132). We never change the number ourselves:
+  // if it is impossible for a human ('max') but /10 is possible, we only SUGGEST 13.2 and ask the user.
+  const suggested = !found[2].includes(".") && marker.max && value > marker.max && marker.max >= value / 10 ? value / 10 : null;
+  const after = rest.slice(found.index + found[0].length);
+  return { marker: key, panel: marker.panel, value, suggested, qualifier: found[1], unit: marker.unit,
+    line, unit_read: readUnit(after), lab_range: readRange(after) };
+}
+
+// Input: the text after the result. Output: the lab's printed normal range [low, high]
+// ("70 - 140" -> [70, 140], "< 200" -> [null, 200], "> 40" -> [40, null]), or null if none.
+export function readRange(after) {
+  const num = "(\\d+(?:[.,]\\d+)?)";
+  const both = after.match(new RegExp(num + "\\s*[-\u2013]\\s*" + num));
+  if (both) return [toFloat(both[1]), toFloat(both[2])];
+  const below = after.match(new RegExp("<\\s*=?\\s*" + num));
+  if (below) return [null, toFloat(below[1])];
+  const above = after.match(new RegExp(">\\s*=?\\s*" + num));
+  if (above) return [toFloat(above[1]), null];
+  return null;
+}
+
+// Input: all OCR text. Output: the age in years from "Age: 33", or null.
+export function detectAge(text) {
+  const found = text.match(/\bage\s*[:-]?\s*(\d{1,3})\b/i);
+  return found ? Number(found[1]) : null;
 }
 
 // Input: all OCR text. Output: 'male', 'female' or null, read from 'Sex:' or 'Gender:'.

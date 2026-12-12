@@ -20,7 +20,7 @@ export default function Processing({ result, onNext, onRetake }) {
     [t("Tilt fixed", "الميل اللي اتعدل"), `${skew_angle.toFixed(2)}°`],
     [t("Sharpness", "الوضوح"), Math.round(quality.sharpness)],
     [t("Brightness", "الإضاءة"), Math.round(quality.brightness)],
-    [t("Values read", "أرقام اتقرت"), found],
+    [t("Values found", "أرقام لقيناها"), found],
   ];
 
   return (

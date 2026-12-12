@@ -6,9 +6,13 @@ import EXPLAIN from "../../../python/data/explanations_ar.json";
 import INFO from "../../../python/data/marker_info.json";
 import NARRATION from "../../../python/data/narration_ar.json";
 import LEXICON from "../../../python/data/speech_lexicon_ar.json";
+import TEMPLATES_EN from "../../../python/data/texts_en.json";
 
-export { MARKERS, PANELS, EXPLAIN, INFO, NARRATION, LEXICON };
+export { MARKERS, PANELS, EXPLAIN, INFO, NARRATION, LEXICON, TEMPLATES_EN };
 export const TEMPLATES = EXPLAIN._templates; // shared Arabic sentences (edge, unknown, summary...)
+
+// A rated result is abnormal only if it is low or high ("unverified" values are not rated yet).
+export const isAbnormal = (r) => r.status === "low" || r.status === "high";
 
 // Python's "text {name}".format(name=...): fills {key} with values[key].
 export function fmt(template, values) {

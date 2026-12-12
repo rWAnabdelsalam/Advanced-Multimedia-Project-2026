@@ -1,6 +1,6 @@
 // Screen 1: choose or take a photo of the report, then send it to the backend.
 import { useState } from "react";
-import { Camera, ImageUp, Loader2, ArrowRight } from "lucide-react";
+import { Camera, Check, ImageUp, Loader2, ArrowRight } from "lucide-react";
 import { analyzeReport } from "../api.js";
 import { useLang } from "../i18n.js";
 import DropZone from "../components/DropZone.jsx";
@@ -13,6 +13,7 @@ export default function Upload({ onResult }) {
   const [file, setFile] = useState(null);
   const [sex, setSex] = useState("");
   const [busy, setBusy] = useState(false);
+  const [stage, setStage] = useState(null); // the step running now (see STAGES)
   const [error, setError] = useState("");
 
   // Load our synthetic demo report (no real patient data), handy for demos.
@@ -26,14 +27,23 @@ export default function Upload({ onResult }) {
     setBusy(true);
     setError("");
     try {
-      onResult(await analyzeReport(file, sex));
+      onResult(await analyzeReport(file, sex, setStage));
     } catch (e) {
       setError(e.message);
     } finally {
       setBusy(false);
+      setStage(null);
     }
   }
 
+  const STAGES = [
+    ["quality", t("Checking image quality", "بنشوف الصورة واضحة ولا لأ")],
+    ["clean", t("Cleaning and straightening your photo", "بننضّف الصورة ونعدّل ميلها")],
+    ["read", t("Reading test names and numbers", "بنقرا أسماء التحاليل والأرقام")],
+    ["check", t("Checking uncertain readings", "بنراجع الأرقام اللي مش متأكدين منها")],
+    ["explain", t("Preparing your explanation", "بنجهّز الشرح")],
+  ];
+  const at = STAGES.findIndex(([key]) => key === stage);
   const pick = "inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-medium hover:border-primary";
   return (
     <section className="space-y-6">
@@ -42,8 +52,8 @@ export default function Upload({ onResult }) {
           {t("Understand your blood test", "افهم نتائج تحاليلك")}
         </h1>
         <p className="mt-2 text-muted">
-          {t("Take a photo of your lab report. We read every number, tell you if it is normal, and explain what each test means in simple words.",
-            "صوّر ورقة التحليل. هنقرا كل رقم، ونقولك هو طبيعي ولا لأ، ونشرحلك كل تحليل بيقيس إيه بكلام بسيط.")}
+          {t("We extract blood test values from your report and help you verify and understand them in simple language.",
+            "بنطلّع أرقام التحاليل من ورقتك، ونساعدك تتأكد منها وتفهمها بكلام بسيط.")}
         </p>
       </div>
 
@@ -74,6 +84,19 @@ export default function Upload({ onResult }) {
         {busy ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <ArrowRight size={18} className="rtl:rotate-180" aria-hidden />}
         {busy ? t("Reading your report...", "بنقرا التقرير...") : t("Explain my results", "اشرحلي النتايج")}
       </button>
+
+      {busy && at >= 0 && (
+        <ol aria-live="polite" className="space-y-2 rounded-2xl border border-line bg-surface p-4 text-sm">
+          {STAGES.map(([key, label], i) => (
+            <li key={key} className={`flex items-center gap-2 ${i > at ? "text-muted" : "text-ink"}`}>
+              {i < at ? <Check size={16} className="text-primary" aria-hidden />
+                : i === at ? <Loader2 size={16} className="animate-spin text-primary" aria-hidden />
+                  : <span className="inline-block h-4 w-4 rounded-full border border-line" aria-hidden />}
+              <span className={i === at ? "font-medium" : ""}>{label}</span>
+            </li>
+          ))}
+        </ol>
+      )}
 
       <PhotoTips />
     </section>
