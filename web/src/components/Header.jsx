@@ -10,11 +10,12 @@ export default function Header({ screen, onNavigate, email, onSignOut }) {
 
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-surface/90 backdrop-blur">
-      <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6">
-        <button onClick={() => onNavigate("upload")} aria-label={t("Lab Fahmi home", "الصفحة الرئيسية")}>
+      <div className={`mx-auto flex ${screen === "home" ? "max-w-5xl" : "max-w-3xl"} flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6`}>
+        <button onClick={() => onNavigate("home")} aria-label={t("Lab Fahmi home", "الصفحة الرئيسية")}>
           <img src={lang === "ar" ? "/logo-ar.svg" : "/logo.svg"} alt={t("Lab Fahmi", "لاب فاهمي")} className="h-10 w-auto" />
         </button>
         <nav className="flex flex-wrap items-center gap-1">
+          {link("home", t("Home", "الرئيسية"))}
           {link("upload", t("Analyze", "حلّل تقرير"))}
           {email && link("records", t("My records", "نتايجي"))}
           {link("about", t("About", "عن التطبيق"))}

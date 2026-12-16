@@ -1,18 +1,19 @@
 // The app shell: keeps track of which screen is showing and holds the analysis result.
-// Screens: "upload" -> "processing" (OpenCV steps) -> "results"; "about" is reachable from the header.
+// Screens: "home" (landing) -> "upload" -> "processing" (OpenCV steps) -> "results"; "about" is reachable from the header.
 import { useEffect, useState } from "react";
 import Header from "./components/Header.jsx";
 import Upload from "./screens/Upload.jsx";
 import Processing from "./screens/Processing.jsx";
 import Results from "./screens/Results.jsx";
 import About from "./screens/About.jsx";
+import Landing from "./screens/Landing.jsx";
 import Auth from "./screens/Auth.jsx";
 import Records from "./screens/Records.jsx";
 import { getProfiles, session } from "./api.js";
 import { applyLang, getLang, LangContext, saveLang } from "./i18n.js";
 
 export default function App() {
-  const [screen, setScreen] = useState("upload");
+  const [screen, setScreen] = useState("home"); // the landing page first
   const [result, setResult] = useState(null);
   const [email, setEmail] = useState(session.email()); // null = guest
   const [back, setBack] = useState("upload"); // where to go after signing in
@@ -64,7 +65,8 @@ export default function App() {
     <div className={`min-h-screen ${lang === "ar" ? "font-arabic" : ""}`}>
       <Header screen={screen} email={email} onSignOut={signOut}
         onNavigate={(name) => { if (name === "auth") setBack("upload"); name === "upload" ? startOver() : go(name); }} />
-      <main className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">
+      <main className={`mx-auto ${screen === "home" ? "max-w-5xl" : "max-w-3xl"} px-4 pb-16 pt-6 sm:px-6`}>
+        {screen === "home" && <Landing onStart={() => go("upload")} />}
         {screen === "upload" && <Upload onResult={handleResult} />}
         {screen === "processing" && result && (
           <Processing result={result} onNext={() => go("results")} onRetake={startOver} />
