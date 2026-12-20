@@ -1,0 +1,801 @@
+{
+ "hemoglobin": {
+  "panel": "cbc",
+  "en": "Hemoglobin",
+  "ar": "الهيموجلوبين",
+  "unit": "g/dL",
+  "aliases": [
+   "Hemoglobin",
+   "Haemoglobin",
+   "HGB",
+   "Hb"
+  ],
+  "range": {
+   "male": [
+    13.5,
+    17.5
+   ],
+   "female": [
+    12.0,
+    15.5
+   ]
+  },
+  "max": 25
+ },
+ "rbc": {
+  "panel": "cbc",
+  "en": "Red blood cells",
+  "ar": "كرات الدم الحمراء",
+  "unit": "x10^6/uL",
+  "aliases": [
+   "RBC",
+   "RBCs",
+   "Red Blood Cells",
+   "Red Cell Count",
+   "Erythrocytes"
+  ],
+  "range": {
+   "male": [
+    4.35,
+    5.65
+   ],
+   "female": [
+    3.92,
+    5.13
+   ]
+  },
+  "max": 10
+ },
+ "hematocrit": {
+  "panel": "cbc",
+  "en": "Hematocrit",
+  "ar": "الهيماتوكريت",
+  "unit": "%",
+  "aliases": [
+   "Hematocrit",
+   "Haematocrit",
+   "HCT",
+   "PCV"
+  ],
+  "range": {
+   "male": [
+    41,
+    50
+   ],
+   "female": [
+    36,
+    44
+   ]
+  },
+  "max": 80
+ },
+ "mcv": {
+  "panel": "cbc",
+  "en": "MCV",
+  "ar": "متوسط حجم كرة الدم الحمراء",
+  "unit": "fL",
+  "aliases": [
+   "MCV",
+   "Mean Corpuscular Volume"
+  ],
+  "range": {
+   "any": [
+    80,
+    100
+   ]
+  }
+ },
+ "mch": {
+  "panel": "cbc",
+  "en": "MCH",
+  "ar": "متوسط الهيموجلوبين في الكرة الحمراء",
+  "unit": "pg",
+  "aliases": [
+   "MCH",
+   "Mean Corpuscular Hemoglobin"
+  ],
+  "range": {
+   "any": [
+    27,
+    33
+   ]
+  },
+  "max": 50
+ },
+ "mchc": {
+  "panel": "cbc",
+  "en": "MCHC",
+  "ar": "تركيز الهيموجلوبين في الكرات الحمراء",
+  "unit": "g/dL",
+  "aliases": [
+   "MCHC",
+   "Mean Corpuscular Hemoglobin Concentration"
+  ],
+  "range": {
+   "any": [
+    32,
+    36
+   ]
+  },
+  "max": 50
+ },
+ "rdw": {
+  "panel": "cbc",
+  "en": "RDW",
+  "ar": "تفاوت حجم الكرات الحمراء",
+  "unit": "%",
+  "aliases": [
+   "RDW",
+   "RDW-CV",
+   "Red Cell Distribution Width"
+  ],
+  "range": {
+   "any": [
+    11.5,
+    14.5
+   ]
+  },
+  "max": 40
+ },
+ "wbc": {
+  "panel": "cbc",
+  "en": "White blood cells",
+  "ar": "كرات الدم البيضاء",
+  "unit": "x10^3/uL",
+  "aliases": [
+   "WBC",
+   "WBCs",
+   "White Blood Cells",
+   "Total Leucocytic Count",
+   "Total Leucocyte Count",
+   "Total Leukocyte Count",
+   "TLC",
+   "Leukocytes",
+   "Leucocytes"
+  ],
+  "range": {
+   "any": [
+    4.0,
+    11.0
+   ]
+  },
+  "count_scale": 1000
+ },
+ "platelets": {
+  "panel": "cbc",
+  "en": "Platelets",
+  "ar": "الصفايح الدموية",
+  "unit": "x10^3/uL",
+  "aliases": [
+   "Platelets",
+   "Platelet Count",
+   "PLT"
+  ],
+  "range": {
+   "any": [
+    150,
+    450
+   ]
+  },
+  "count_scale": 1000
+ },
+ "neutrophils": {
+  "panel": "cbc",
+  "en": "Neutrophils",
+  "ar": "الخلايا المتعادلة",
+  "unit": "%",
+  "aliases": [
+   "Neutrophils",
+   "Neutrophil",
+   "NEUT",
+   "Segmented Neutrophils"
+  ],
+  "range": {
+   "any": [
+    40,
+    75
+   ]
+  }
+ },
+ "lymphocytes": {
+  "panel": "cbc",
+  "en": "Lymphocytes",
+  "ar": "الخلايا الليمفاوية",
+  "unit": "%",
+  "aliases": [
+   "Lymphocytes",
+   "Lymphocyte",
+   "LYMPH"
+  ],
+  "range": {
+   "any": [
+    20,
+    45
+   ]
+  }
+ },
+ "total_cholesterol": {
+  "panel": "lipid",
+  "en": "Total cholesterol",
+  "ar": "الكوليسترول الكلي",
+  "unit": "mg/dL",
+  "aliases": [
+   "Total Cholesterol",
+   "Cholesterol, Total",
+   "Cholesterol",
+   "S. Cholesterol"
+  ],
+  "range": {
+   "any": [
+    null,
+    200
+   ]
+  }
+ },
+ "ldl": {
+  "panel": "lipid",
+  "en": "LDL cholesterol",
+  "ar": "الكوليسترول الضار",
+  "unit": "mg/dL",
+  "aliases": [
+   "LDL Cholesterol",
+   "LDL-C",
+   "LDL",
+   "Low Density Lipoprotein"
+  ],
+  "range": {
+   "any": [
+    null,
+    130
+   ]
+  }
+ },
+ "hdl": {
+  "panel": "lipid",
+  "en": "HDL cholesterol",
+  "ar": "الكوليسترول النافع",
+  "unit": "mg/dL",
+  "aliases": [
+   "HDL Cholesterol",
+   "HDL-C",
+   "HDL",
+   "High Density Lipoprotein"
+  ],
+  "range": {
+   "male": [
+    40,
+    null
+   ],
+   "female": [
+    50,
+    null
+   ]
+  }
+ },
+ "triglycerides": {
+  "panel": "lipid",
+  "en": "Triglycerides",
+  "ar": "الدهون الثلاثية",
+  "unit": "mg/dL",
+  "aliases": [
+   "Triglycerides",
+   "Triglyceride",
+   "TG",
+   "S. Triglycerides"
+  ],
+  "range": {
+   "any": [
+    null,
+    150
+   ]
+  }
+ },
+ "fasting_glucose": {
+  "panel": "diabetes",
+  "en": "Fasting glucose",
+  "ar": "السكر الصايم",
+  "unit": "mg/dL",
+  "aliases": [
+   "Fasting Blood Glucose",
+   "Fasting Blood Sugar",
+   "Fasting Glucose",
+   "FBS",
+   "FBG"
+  ],
+  "range": {
+   "any": [
+    70,
+    100
+   ]
+  }
+ },
+ "random_glucose": {
+  "panel": "diabetes",
+  "en": "Random glucose",
+  "ar": "السكر العشوائي",
+  "unit": "mg/dL",
+  "aliases": [
+   "Random Blood Glucose",
+   "Random Blood Sugar",
+   "Random Glucose",
+   "RBS"
+  ],
+  "range": {
+   "any": [
+    70,
+    140
+   ]
+  }
+ },
+ "hba1c": {
+  "panel": "diabetes",
+  "en": "HbA1c",
+  "ar": "السكر التراكمي",
+  "unit": "%",
+  "aliases": [
+   "HbA1c",
+   "Hb A1c",
+   "Glycated Hemoglobin",
+   "Glycosylated Hemoglobin",
+   "A1C"
+  ],
+  "range": {
+   "any": [
+    null,
+    5.7
+   ]
+  },
+  "max": 20
+ },
+ "alt": {
+  "panel": "liver",
+  "en": "ALT (SGPT)",
+  "ar": "إنزيم الكبد ALT",
+  "unit": "U/L",
+  "aliases": [
+   "ALT",
+   "SGPT",
+   "ALT (SGPT)",
+   "S.G.P.T",
+   "Alanine Aminotransferase",
+   "Alanine Transaminase"
+  ],
+  "range": {
+   "any": [
+    7,
+    56
+   ]
+  }
+ },
+ "ast": {
+  "panel": "liver",
+  "en": "AST (SGOT)",
+  "ar": "إنزيم الكبد AST",
+  "unit": "U/L",
+  "aliases": [
+   "AST",
+   "SGOT",
+   "AST (SGOT)",
+   "S.G.O.T",
+   "Aspartate Aminotransferase",
+   "Aspartate Transaminase"
+  ],
+  "range": {
+   "any": [
+    8,
+    48
+   ]
+  }
+ },
+ "alp": {
+  "panel": "liver",
+  "en": "Alkaline phosphatase",
+  "ar": "الفوسفاتيز القلوي",
+  "unit": "U/L",
+  "aliases": [
+   "Alkaline Phosphatase",
+   "ALP",
+   "Alk. Phosphatase"
+  ],
+  "range": {
+   "any": [
+    40,
+    129
+   ]
+  }
+ },
+ "total_bilirubin": {
+  "panel": "liver",
+  "en": "Total bilirubin",
+  "ar": "البيليروبين الكلي (الصفرا)",
+  "unit": "mg/dL",
+  "aliases": [
+   "Total Bilirubin",
+   "Bilirubin Total",
+   "Bilirubin, Total",
+   "T. Bilirubin",
+   "T.Bil"
+  ],
+  "range": {
+   "any": [
+    0.1,
+    1.2
+   ]
+  }
+ },
+ "direct_bilirubin": {
+  "panel": "liver",
+  "en": "Direct bilirubin",
+  "ar": "البيليروبين المباشر",
+  "unit": "mg/dL",
+  "aliases": [
+   "Direct Bilirubin",
+   "Bilirubin Direct",
+   "Bilirubin, Direct",
+   "D. Bilirubin",
+   "D.Bil"
+  ],
+  "range": {
+   "any": [
+    0.0,
+    0.3
+   ]
+  }
+ },
+ "albumin": {
+  "panel": "liver",
+  "en": "Albumin",
+  "ar": "الألبومين",
+  "unit": "g/dL",
+  "aliases": [
+   "Albumin",
+   "S. Albumin",
+   "Serum Albumin"
+  ],
+  "range": {
+   "any": [
+    3.5,
+    5.0
+   ]
+  },
+  "max": 7
+ },
+ "creatinine": {
+  "panel": "kidney",
+  "en": "Creatinine",
+  "ar": "الكرياتينين",
+  "unit": "mg/dL",
+  "aliases": [
+   "Creatinine",
+   "S. Creatinine",
+   "Serum Creatinine"
+  ],
+  "range": {
+   "male": [
+    0.74,
+    1.35
+   ],
+   "female": [
+    0.59,
+    1.04
+   ]
+  }
+ },
+ "urea": {
+  "panel": "kidney",
+  "en": "Urea",
+  "ar": "اليوريا",
+  "unit": "mg/dL",
+  "aliases": [
+   "Urea",
+   "Blood Urea",
+   "S. Urea",
+   "Serum Urea"
+  ],
+  "range": {
+   "any": [
+    15,
+    45
+   ]
+  }
+ },
+ "bun": {
+  "panel": "kidney",
+  "en": "BUN",
+  "ar": "نيتروجين اليوريا",
+  "unit": "mg/dL",
+  "aliases": [
+   "BUN",
+   "Blood Urea Nitrogen",
+   "Urea Nitrogen"
+  ],
+  "range": {
+   "any": [
+    7,
+    20
+   ]
+  }
+ },
+ "uric_acid": {
+  "panel": "kidney",
+  "en": "Uric acid",
+  "ar": "حمض اليوريك",
+  "unit": "mg/dL",
+  "aliases": [
+   "Uric Acid",
+   "S. Uric Acid",
+   "Serum Uric Acid"
+  ],
+  "range": {
+   "male": [
+    3.4,
+    7.0
+   ],
+   "female": [
+    2.4,
+    6.0
+   ]
+  },
+  "max": 25
+ },
+ "tsh": {
+  "panel": "thyroid",
+  "en": "TSH",
+  "ar": "الهرمون المنبه للغدة الدرقية",
+  "unit": "uIU/mL",
+  "aliases": [
+   "TSH",
+   "Thyroid Stimulating Hormone",
+   "Thyrotropin"
+  ],
+  "range": {
+   "any": [
+    0.4,
+    4.0
+   ]
+  }
+ },
+ "free_t3": {
+  "panel": "thyroid",
+  "en": "Free T3",
+  "ar": "هرمون الغدة الدرقية الحر T3",
+  "unit": "pg/mL",
+  "aliases": [
+   "Free T3",
+   "FT3",
+   "Free Triiodothyronine"
+  ],
+  "range": {
+   "any": [
+    2.3,
+    4.2
+   ]
+  },
+  "max": 30
+ },
+ "free_t4": {
+  "panel": "thyroid",
+  "en": "Free T4",
+  "ar": "هرمون الغدة الدرقية الحر T4",
+  "unit": "ng/dL",
+  "aliases": [
+   "Free T4",
+   "FT4",
+   "Free Thyroxine"
+  ],
+  "range": {
+   "any": [
+    0.8,
+    1.8
+   ]
+  },
+  "max": 10
+ },
+ "sodium": {
+  "panel": "electrolytes",
+  "en": "Sodium",
+  "ar": "الصوديوم",
+  "unit": "mmol/L",
+  "aliases": [
+   "Sodium",
+   "Na",
+   "Na+",
+   "S. Sodium"
+  ],
+  "range": {
+   "any": [
+    135,
+    145
+   ]
+  }
+ },
+ "potassium": {
+  "panel": "electrolytes",
+  "en": "Potassium",
+  "ar": "البوتاسيوم",
+  "unit": "mmol/L",
+  "aliases": [
+   "Potassium",
+   "K",
+   "K+",
+   "S. Potassium"
+  ],
+  "range": {
+   "any": [
+    3.5,
+    5.1
+   ]
+  },
+  "max": 12
+ },
+ "calcium": {
+  "panel": "electrolytes",
+  "en": "Calcium",
+  "ar": "الكالسيوم",
+  "unit": "mg/dL",
+  "aliases": [
+   "Total Calcium",
+   "Calcium",
+   "Ca",
+   "S. Calcium"
+  ],
+  "range": {
+   "any": [
+    8.5,
+    10.2
+   ]
+  },
+  "max": 20
+ },
+ "magnesium": {
+  "panel": "electrolytes",
+  "en": "Magnesium",
+  "ar": "الماغنسيوم",
+  "unit": "mg/dL",
+  "aliases": [
+   "Magnesium",
+   "Mg",
+   "S. Magnesium"
+  ],
+  "range": {
+   "any": [
+    1.7,
+    2.2
+   ]
+  },
+  "max": 10
+ },
+ "serum_iron": {
+  "panel": "iron",
+  "en": "Serum iron",
+  "ar": "الحديد في الدم",
+  "unit": "ug/dL",
+  "aliases": [
+   "Serum Iron",
+   "S. Iron",
+   "Iron"
+  ],
+  "range": {
+   "any": [
+    60,
+    170
+   ]
+  }
+ },
+ "ferritin": {
+  "panel": "iron",
+  "en": "Ferritin",
+  "ar": "الفيريتين (مخزون الحديد)",
+  "unit": "ng/mL",
+  "aliases": [
+   "Ferritin",
+   "S. Ferritin",
+   "Serum Ferritin"
+  ],
+  "range": {
+   "male": [
+    24,
+    336
+   ],
+   "female": [
+    11,
+    307
+   ]
+  }
+ },
+ "tibc": {
+  "panel": "iron",
+  "en": "TIBC",
+  "ar": "قدرة الدم على ربط الحديد",
+  "unit": "ug/dL",
+  "aliases": [
+   "TIBC",
+   "Total Iron Binding Capacity"
+  ],
+  "range": {
+   "any": [
+    250,
+    450
+   ]
+  }
+ },
+ "vitamin_d": {
+  "panel": "vitamins",
+  "en": "Vitamin D (25-OH)",
+  "ar": "فيتامين د",
+  "unit": "ng/mL",
+  "aliases": [
+   "25-OH Vitamin D",
+   "25 (OH) Vitamin D",
+   "25-Hydroxy Vitamin D",
+   "Vitamin D3",
+   "Vitamin D",
+   "Vit. D"
+  ],
+  "range": {
+   "any": [
+    30,
+    100
+   ]
+  }
+ },
+ "vitamin_b12": {
+  "panel": "vitamins",
+  "en": "Vitamin B12",
+  "ar": "فيتامين ب12",
+  "unit": "pg/mL",
+  "aliases": [
+   "Vitamin B12",
+   "Vit. B12",
+   "Vit B12",
+   "Cobalamin",
+   "B12"
+  ],
+  "range": {
+   "any": [
+    200,
+    900
+   ]
+  }
+ },
+ "crp": {
+  "panel": "inflammation",
+  "en": "CRP",
+  "ar": "بروتين سي التفاعلي",
+  "unit": "mg/L",
+  "aliases": [
+   "C-Reactive Protein",
+   "C Reactive Protein",
+   "CRP",
+   "CRP (Quantitative)"
+  ],
+  "range": {
+   "any": [
+    null,
+    5
+   ]
+  }
+ },
+ "esr": {
+  "panel": "inflammation",
+  "en": "ESR (1st hour)",
+  "ar": "سرعة الترسيب",
+  "unit": "mm/hr",
+  "aliases": [
+   "ESR 1st hour",
+   "ESR",
+   "Erythrocyte Sedimentation Rate",
+   "E.S.R"
+  ],
+  "range": {
+   "male": [
+    0,
+    15
+   ],
+   "female": [
+    0,
+    20
+   ]
+  }
+ }
+}

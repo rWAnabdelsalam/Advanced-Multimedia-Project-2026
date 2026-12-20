@@ -1,0 +1,18 @@
+,Python (OpenCV + Tesseract 5),Website (OpenCV.js + Tesseract.js)
+values on the papers,382.0,382.0
+found,376.0,376.0
+found %,98.4,98.4
+correct (exact),366.0,326.0
+correct %,95.8,85.3
+incorrect,10.0,50.0
+correct after accepting the decimal suggestion %,95.8,92.7
+missed,6.0,6.0
+false positives,0.0,0.0
+incorrect caught by confidence check,6.0,45.0
+incorrect caught %,60.0,90.0
+correct but asked to check %,18.9,25.8
+incorrect shown without warning,4.0,5.0
+values rated without asking,301.0,247.0
+classification agreement on rated values %,99.0,98.4
+classification agreement on correct values %,100.0,100.0
+seconds per report (mean),1.1,1.73

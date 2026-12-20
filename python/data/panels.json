@@ -1,0 +1,22 @@
+{
+  "cbc": {"en": "Complete Blood Count", "ar": "صورة الدم الكاملة",
+    "keywords": ["complete blood count", "cbc", "blood picture", "hemogram", "haemogram", "hematology"]},
+  "lipid": {"en": "Lipid Profile", "ar": "دهون الدم",
+    "keywords": ["lipid profile", "lipid panel", "lipogram", "cholesterol", "triglycerides"]},
+  "diabetes": {"en": "Diabetes Tests", "ar": "تحاليل السكر",
+    "keywords": ["glucose", "blood sugar", "hba1c", "glycated", "glycosylated"]},
+  "liver": {"en": "Liver Function", "ar": "وظائف الكبد",
+    "keywords": ["liver function", "lft", "sgpt", "sgot", "bilirubin", "albumin"]},
+  "kidney": {"en": "Kidney Function", "ar": "وظائف الكلى",
+    "keywords": ["kidney function", "renal function", "kft", "rft", "creatinine", "urea", "uric acid"]},
+  "thyroid": {"en": "Thyroid Function", "ar": "وظائف الغدة الدرقية",
+    "keywords": ["thyroid", "tsh", "free t3", "free t4", "ft3", "ft4"]},
+  "electrolytes": {"en": "Electrolytes", "ar": "الأملاح",
+    "keywords": ["electrolytes", "sodium", "potassium", "calcium", "magnesium"]},
+  "iron": {"en": "Iron Studies", "ar": "تحاليل الحديد",
+    "keywords": ["iron profile", "iron studies", "serum iron", "ferritin", "tibc"]},
+  "vitamins": {"en": "Vitamins", "ar": "الفيتامينات",
+    "keywords": ["vitamin d", "25-oh", "25 (oh)", "vitamin b12", "vit. b12", "cobalamin"]},
+  "inflammation": {"en": "Inflammation Markers", "ar": "مؤشرات الالتهاب",
+    "keywords": ["c-reactive protein", "crp", "esr", "sedimentation rate"]}
+}
