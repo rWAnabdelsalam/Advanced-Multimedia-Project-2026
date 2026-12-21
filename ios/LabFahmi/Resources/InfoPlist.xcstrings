@@ -1,0 +1,22 @@
+{
+  "sourceLanguage": "ar",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Lab Fahmi الكاميرا لتصوير تقرير التحاليل فقط عندما تختار ذلك. تبقى الصورة على جهازك ولا تُرسل إلى أي مكان."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lab Fahmi uses the camera only when you choose to photograph a lab report. The photo stays on your iPhone and is never sent anywhere."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
