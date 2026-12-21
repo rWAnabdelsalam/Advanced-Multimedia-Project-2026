@@ -1,16 +1,17 @@
 #!/bin/sh
-# Records the demo video: runs UITests/DemoFlowTests on a simulator while recording its screen.
+# Records app footage for the videos: runs UITests/DemoFlowTests on a simulator while recording its screen.
 # Usage: ios/media/record_demo.sh [simulator UDID]   (default: the first available "iPhone 18 Pro Max")
 # Use a simulator with no other photos from this year (for example right after `xcrun simctl erase <UDID>`):
 # the test picks the one photo that Photos labels without a year.
 # Uses report_29: its HbA1c value is read with low confidence, so it shows a "check this" warning.
-# Output in ios/media/: demo.mp4 (H.264), demo.gif and screenshots/*.png
+# Output in ios/media/footage/ (not committed): app.mp4, *.time marks (wall-clock seconds) and screenshots.
+# Then build the videos with ios/media/make_videos.swift.
 set -eu
 cd "$(dirname "$0")/.."
 SIM=${1:-$(xcrun simctl list devices available | grep -m1 'iPhone 18 Pro Max (' | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')}
-OUT=media
+OUT=media/footage
 DD=$(mktemp -d)
-mkdir -p "$OUT/screenshots"
+mkdir -p "$OUT"
 
 xcrun simctl boot "$SIM" 2>/dev/null || true
 xcrun simctl bootstatus "$SIM" -b >/dev/null
@@ -23,21 +24,14 @@ xcrun simctl addmedia "$SIM" ../python/data/synthetic/report_29.jpg
 xcodebuild build-for-testing -project LabFahmi.xcodeproj -scheme LabFahmi \
   -destination "id=$SIM" -derivedDataPath "$DD" -quiet
 
-xcrun simctl io "$SIM" recordVideo --codec=h264 --force "$OUT/raw.mp4" &
+xcrun simctl io "$SIM" recordVideo --codec=h264 --force "$OUT/app.mp4" &
 REC=$!
 sleep 2
-REC_START=$(python3 -c 'import time; print(time.time() - 2)')
-TEST_RUNNER_DEMO_SHOTS_DIR="$PWD/$OUT/screenshots" xcodebuild test-without-building \
+python3 -c 'import time; print(time.time() - 2)' > "$OUT/record_start.time"
+TEST_RUNNER_DEMO_SHOTS_DIR="$PWD/$OUT" xcodebuild test-without-building \
   -project LabFahmi.xcodeproj -scheme LabFahmi -destination "id=$SIM" -derivedDataPath "$DD" \
   -only-testing:LabFahmiUITests/DemoFlowTests -parallel-testing-enabled NO -quiet || STATUS=$?
 kill -INT "$REC"; wait "$REC" || true
 xcrun simctl status_bar "$SIM" clear
 [ "${STATUS:-0}" = 0 ] || { echo "DemoFlowTests failed"; exit 1; }
-
-# Trim to the test's own start and end marks (minus the runner start-up before the app appears).
-START=$(python3 -c "print(max(0, $(cat "$OUT/screenshots/start.time") - $REC_START - 0.5))")
-END=$(python3 -c "print($(cat "$OUT/screenshots/end.time") - $REC_START + 0.5)")
-rm "$OUT"/screenshots/*.time
-swift media/make_gif.swift "$OUT/raw.mp4" "$OUT/demo.mp4" "$OUT/demo.gif" "$START" "$END"
-rm "$OUT/raw.mp4"
 ls -lh "$OUT"

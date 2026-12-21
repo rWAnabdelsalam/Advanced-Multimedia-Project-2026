@@ -11,3 +11,7 @@ build/
 # Local config and secrets: never commit
 *.local.xcconfig
 .env
+
+# Raw footage for the videos (large; rebuild with media/record_demo.sh)
+media/footage/
+linkedin.mp4

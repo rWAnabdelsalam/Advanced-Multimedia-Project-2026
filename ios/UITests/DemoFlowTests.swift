@@ -59,8 +59,9 @@ final class DemoFlowTests: XCTestCase {
         mark("t6_language")
         let speak = app.buttons["speak"]
         for _ in 0..<4 where !speak.isHittable { app.swipeDown(velocity: .fast) }
+        mark("t7_speak")
         speak.tap()
-        pause(5)
+        pause(8)
         mark("end")
     }
 

@@ -96,6 +96,34 @@ npx wrangler pages dev dist --port 8790    # website + server functions
 
 Deploy: `npx wrangler pages deploy dist --project-name labfahmi` (secrets are set once with `npx wrangler pages secret put DATABASE_URL` and `GEMINI_API_KEYS`).
 
+## iPhone app (Swift)
+
+<p align="center"><img src="ios/media/demo.gif" width="300" alt="Lab Fahmi on iPhone: photo, results, a value to double-check, and the spoken summary"></p>
+
+A native SwiftUI port of the website, in `ios/`. Arabic first, with an English switch. Video: [`ios/media/demo.mp4`](ios/media/demo.mp4).
+
+**How it works**
+- **Photo quality check** (brightness, sharpness, enough text) before reading.
+- **Apple Vision** reads the photo on the iPhone. The photo never leaves the phone.
+- **Row grouping for tilted photos:** Vision returns words with positions; the app tries small tilt angles and groups words into table rows.
+- **Swift rules engine:** a line-by-line port of the parser, ranges, explanations, questions and narration. No AI makes medical claims.
+- **Spoken summary:** the same Gemini voice as the website, through the website's `/api/speak` (the key stays on the server). Only the summary text is sent, never the photo. If the server can't be reached, the iPhone's own Arabic voice reads it.
+
+**Verified against the Python version:** on the 30 synthetic reports, the Swift engine gives the same values, statuses and text, word for word (369 values).
+
+**End-to-end accuracy** (iPhone, full app pipeline: Vision + Swift engine, 30 synthetic reports, 382 values; `ios/eval/`):
+
+| | Result |
+|---|---|
+| Values found | 371 / 382 (97.1%) |
+| Read exactly | 368 / 382 (96.3%) |
+| Wrong, shown without a warning | 2 |
+| Time per report | 0.56 s |
+
+**Limitations:** measured on synthetic reports only; real lab photos are not measured yet. Vision results differ slightly between devices and the simulator.
+
+**Build:** Xcode with the iOS 26 SDK or later. Open `ios/LabFahmi.xcodeproj`, choose your team under Signing, and run on an iPhone. Tests: `ios/eval/run_eval.sh <device UDID> <team>` re-runs the accuracy test.
+
 ## Privacy and safety
 
 * The photo never leaves the device in the online version; no images are stored anywhere.
